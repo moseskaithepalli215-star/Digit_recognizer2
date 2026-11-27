@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digit Sketchpad AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">MACHINE LEARNING · LIVE DEMO</div>
+      <h1>Digit Sketchpad <span>AI</span></h1>
+      <p class="subtitle">Draw a number. Let the neural network recognize it.</p>
+    </header>
+
+    <section class="workspace">
+      <div class="draw-panel panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Draw a digit</h2></div>
+          <span class="hint">0–9</span>
+        </div>
+        <canvas id="canvas" width="320" height="320" aria-label="Digit drawing canvas"></canvas>
+        <div class="controls">
+          <button id="clearBtn" class="secondary">Clear canvas</button>
+          <button id="predictBtn" class="primary">Recognize digit <span>→</span></button>
+        </div>
+        <p class="small-note">Use your mouse, touchpad, or touchscreen to draw in the box.</p>
+      </div>
+
+      <div class="results-panel panel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>AI prediction</h2></div>
+          <span class="live"><i></i> LIVE</span>
+        </div>
+        <div class="prediction-card">
+          <div class="prediction-label">PREDICTED DIGIT</div>
+          <div id="prediction" class="prediction">—</div>
+          <div id="confidence" class="confidence">Draw a digit to begin</div>
+        </div>
+        <div class="prob-heading"><h3>Class probabilities</h3><span>0–100%</span></div>
+        <div id="probabilities" class="probabilities"></div>
+        <div id="status" class="status" role="status">Ready when you are.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Powered by a Python MLP neural network</span>
+      <span>Flask · scikit-learn · HTML Canvas</span>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
